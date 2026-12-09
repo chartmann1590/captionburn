@@ -247,8 +247,6 @@ class SettingsViewModel @Inject constructor(
             val bodyBuilder = StringBuilder().apply {
                 if (name.isNotBlank() || email.isNotBlank()) {
                     append("### Submitter Contact Info\n")
-                    if (name.isNotBlank()) append("- **Name**: $name\n")
-                    if (email.isNotBlank()) append("- **Email**: $email\n")
                     append("\n")
                 }
 

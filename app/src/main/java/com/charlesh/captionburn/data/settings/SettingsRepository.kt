@@ -30,7 +30,7 @@ class SettingsRepository @Inject constructor(
 
     val onboardingComplete: Flow<Boolean> = ds.data.map { it[KEY_ONBOARDED] ?: false }
 
-    val telemetryEnabled: Flow<Boolean> = ds.data.map { it[KEY_TELEMETRY] ?: true }
+    val telemetryEnabled: Flow<Boolean> = ds.data.map { it[KEY_TELEMETRY] ?: false }
 
     /** Whether the user has dismissed the one-time on-device explainer on Home. */
     val homeTipDismissed: Flow<Boolean> = ds.data.map { it[KEY_HOME_TIP_DISMISSED] ?: false }

@@ -16,6 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import com.charlesh.captionburn.service.ProcessingNotifications
+import com.charlesh.captionburn.ui.ads.AdConsent
+import com.charlesh.captionburn.ui.ads.AdsGate
 import com.charlesh.captionburn.ui.nav.AppNavGraph
 import com.charlesh.captionburn.ui.theme.CaptionBurnTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -34,6 +36,9 @@ class MainActivity : ComponentActivity() {
                     AppNavGraph()
                 }
             }
+        }
+        if (savedInstanceState == null && BuildConfig.ADMOB_APP_ID.isNotBlank()) {
+            AdConsent.gather(this) { AdsGate.initialize(applicationContext) }
         }
     }
 }

@@ -17,7 +17,7 @@ No login, no region lock, no test account needed.
 
 > Does your app contain ads? **Yes.**
 
-The app uses Google AdMob banners and interstitials.
+The app uses Google AdMob banner ads and one native ad on the export screen, after Google consent (UMP).
 
 ---
 

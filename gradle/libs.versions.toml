@@ -24,6 +24,7 @@ mlkitTranslate = "17.0.3"
 mlkitLanguageId = "17.0.6"
 coil = "2.7.0"
 playServicesAds = "23.6.0"
+ump = "3.2.0"
 firebaseBom = "33.1.1"
 
 
@@ -84,6 +85,7 @@ mlkit-language-id = { group = "com.google.mlkit", name = "language-id", version.
 
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
 coil-video = { group = "io.coil-kt", name = "coil-video", version.ref = "coil" }
+ump = { group = "com.google.android.ump", name = "user-messaging-platform", version.ref = "ump" }
 play-services-ads = { group = "com.google.android.gms", name = "play-services-ads", version.ref = "playServicesAds" }
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
 firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics" }

@@ -195,6 +195,7 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.video)
     implementation(libs.play.services.ads)
+    implementation(libs.ump)
 
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)

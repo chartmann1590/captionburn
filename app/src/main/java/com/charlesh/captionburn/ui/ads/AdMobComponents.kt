@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -39,6 +40,8 @@ import com.google.android.gms.ads.nativead.NativeAdView
 @Composable
 fun BottomBannerAd(modifier: Modifier = Modifier) {
     if (isUnderTest() || BuildConfig.ADMOB_BANNER_AD_UNIT_ID.isBlank()) return
+    val adsReady by AdsGate.ready.collectAsState()
+    if (!adsReady) return
     val context = LocalContext.current
     val widthDp = LocalConfiguration.current.screenWidthDp
     val adSize = remember(widthDp) {
@@ -66,6 +69,8 @@ fun BottomBannerAd(modifier: Modifier = Modifier) {
 @Composable
 fun NativeAdvancedAd(modifier: Modifier = Modifier) {
     if (isUnderTest() || BuildConfig.ADMOB_NATIVE_ADVANCED_AD_UNIT_ID.isBlank()) return
+    val adsReady by AdsGate.ready.collectAsState()
+    if (!adsReady) return
     val context = LocalContext.current
     var nativeAd by remember { mutableStateOf<NativeAd?>(null) }
 
@@ -163,6 +168,10 @@ private fun createNativeAdView(context: Context, nativeAd: NativeAd): NativeAdVi
             ViewGroup.LayoutParams.WRAP_CONTENT,
         )
     }
+    val attribution = TextView(context).apply {
+        text = "Ad"
+        textSize = 12f
+    }
     val headline = TextView(context).apply {
         textSize = 16f
     }
@@ -170,6 +179,7 @@ private fun createNativeAdView(context: Context, nativeAd: NativeAd): NativeAdVi
         textSize = 14f
     }
     val cta = Button(context)
+    container.addView(attribution)
     container.addView(headline)
     container.addView(body)
     container.addView(cta)

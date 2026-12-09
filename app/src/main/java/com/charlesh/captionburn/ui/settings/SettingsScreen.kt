@@ -149,6 +149,20 @@ fun SettingsScreen(
             ) {
                 Text("Delete installed model")
             }
+            val privacyContext = androidx.compose.ui.platform.LocalContext.current
+            if (com.charlesh.captionburn.ui.ads.AdConsent.isPrivacyOptionsRequired(privacyContext)) {
+                Spacer(Modifier.height(10.dp))
+                OutlinedButton(
+                    onClick = {
+                        (privacyContext as? android.app.Activity)?.let {
+                            com.charlesh.captionburn.ui.ads.AdConsent.showPrivacyOptions(it)
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text("Ad privacy choices")
+                }
+            }
             Spacer(Modifier.height(20.dp))
             TranscriptionLanguageSection(
                 selectedCode = state.transcriptionLanguage,
@@ -463,24 +477,11 @@ fun SettingsScreen(
                         }
                     }
                     Spacer(Modifier.height(12.dp))
-                    Row(modifier = Modifier.fillMaxWidth()) {
-                        OutlinedTextField(
-                            value = nameText,
-                            onValueChange = { nameText = it },
-                            label = { Text("Your Name (Optional)") },
-                            singleLine = true,
-                            enabled = !state.isSendingFeedback,
-                            modifier = Modifier.weight(1f).padding(end = 4.dp)
-                        )
-                        OutlinedTextField(
-                            value = emailText,
-                            onValueChange = { emailText = it },
-                            label = { Text("Email (Optional)") },
-                            singleLine = true,
-                            enabled = !state.isSendingFeedback,
-                            modifier = Modifier.weight(1f).padding(start = 4.dp)
-                        )
-                    }
+                    Text(
+                        text = "Reports are posted publicly on GitHub. Please don't include your name, email or other personal details.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                     Spacer(Modifier.height(8.dp))
                     Row(
                         verticalAlignment = Alignment.CenterVertically,

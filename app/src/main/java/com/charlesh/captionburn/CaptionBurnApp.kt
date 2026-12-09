@@ -11,7 +11,6 @@ import com.charlesh.captionburn.crosspromo.CrossPromoInstaller
 import dagger.hilt.android.HiltAndroidApp
 import java.io.File
 import javax.inject.Inject
-import com.google.android.gms.ads.MobileAds
 import timber.log.Timber
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -26,9 +25,7 @@ class CaptionBurnApp : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
-        if (BuildConfig.ADMOB_APP_ID.isNotBlank()) {
-            MobileAds.initialize(this)
-        }
+        // Ads start in MainActivity once Google consent allows it.
         // Hartmann cross-promotion: dynamic "More from Hartmann Studios" section.
         // No-ops unless crosspromo.url is set in local.properties.
         CrossPromoInstaller.initialize(this)

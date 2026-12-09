@@ -27,9 +27,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.charlesh.captionburn.ui.ads.BottomBannerAd
-import com.charlesh.captionburn.ui.ads.findActivity
-import com.charlesh.captionburn.ui.ads.loadInterstitial
-import com.charlesh.captionburn.ui.ads.showInterstitialThen
 import com.charlesh.captionburn.ui.editor.EditorScreen
 import com.charlesh.captionburn.ui.export.ExportScreen
 import com.charlesh.captionburn.ui.home.HomeScreen
@@ -39,15 +36,6 @@ import com.charlesh.captionburn.ui.settings.SettingsScreen
 @Composable
 fun AppNavGraph(startDestination: Route = Route.Onboarding) {
     val nav = rememberNavController()
-    val context = LocalContext.current
-    val activity = context.findActivity()
-    var interstitialAd by remember { mutableStateOf<com.google.android.gms.ads.interstitial.InterstitialAd?>(null) }
-
-    LaunchedEffect(Unit) {
-        loadInterstitial(context) { loaded ->
-            interstitialAd = loaded
-        }
-    }
 
     Scaffold(
         bottomBar = {
@@ -96,21 +84,7 @@ fun AppNavGraph(startDestination: Route = Route.Onboarding) {
                 EditorScreen(
                     projectId = args.projectId,
                     viewModel = hiltViewModel(),
-                    onExport = {
-                        val projectId = args.projectId
-                        val adToShow = interstitialAd
-                        interstitialAd = null
-                        showInterstitialThen(
-                            activity = activity,
-                            currentAd = adToShow,
-                            onNavigate = { nav.navigate(Route.Export(projectId)) },
-                            onReloadRequested = {
-                                loadInterstitial(context) { loaded ->
-                                    interstitialAd = loaded
-                                }
-                            },
-                        )
-                    },
+                    onExport = { nav.navigate(Route.Export(args.projectId)) },
                     onBack = { nav.popBackStack() },
                 )
             }
